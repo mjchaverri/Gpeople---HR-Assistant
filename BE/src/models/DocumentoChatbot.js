@@ -24,7 +24,7 @@ const DocumentoChatbot = sequelize.define('DocumentoChatbot', {
         allowNull: false
     },
     texto_extraido: {
-        type: DataTypes.LONGTEXT,
+        type: DataTypes.TEXT('long'),
         allowNull: true
     },
     embedding: {

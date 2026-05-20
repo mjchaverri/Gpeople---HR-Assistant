@@ -21,8 +21,11 @@ import CasosAdmin from '../pages/admin/CasosAdmin';
 import InvitacionesAdmin from '../pages/admin/InvitacionesAdmin';
 import DocumentosAdmin from '../pages/admin/DocumentosAdmin';
 
-// Páginas super_admin (se irán completando por fases)
+// Páginas super_admin
 import DashboardSuper from '../pages/super/DashboardSuper';
+import EmpresasSuper from '../pages/super/EmpresasSuper';
+import CasosSuper from '../pages/super/CasosSuper';
+import DocumentosSuper from '../pages/super/DocumentosSuper';
 
 function Routing() {
     return (
@@ -94,17 +97,17 @@ function Routing() {
                 } />
                 <Route path="/super/empresas" element={
                     <ProtectedRoute roles={['super_admin']}>
-                        <LayoutAdmin><div style={{padding:32}}>Empresas — Próximamente</div></LayoutAdmin>
+                        <LayoutAdmin><EmpresasSuper /></LayoutAdmin>
                     </ProtectedRoute>
                 } />
                 <Route path="/super/casos" element={
                     <ProtectedRoute roles={['super_admin']}>
-                        <LayoutAdmin><div style={{padding:32}}>Casos Globales — Próximamente</div></LayoutAdmin>
+                        <LayoutAdmin><CasosSuper /></LayoutAdmin>
                     </ProtectedRoute>
                 } />
                 <Route path="/super/documentos" element={
                     <ProtectedRoute roles={['super_admin']}>
-                        <LayoutAdmin><div style={{padding:32}}>Knowledge Base — Próximamente</div></LayoutAdmin>
+                        <LayoutAdmin><DocumentosSuper /></LayoutAdmin>
                     </ProtectedRoute>
                 } />
 
