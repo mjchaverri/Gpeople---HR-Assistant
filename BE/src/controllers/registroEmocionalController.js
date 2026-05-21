@@ -70,15 +70,15 @@ const historialColaborador = async (req, res) => {
 const dashboard = async (req, res) => {
     try {
         const empresa_id = req.usuario.rol === 'super_admin'
-            ? req.query.empresa_id
+            ? req.query.empresa_id || null
             : req.usuario.empresa_id;
 
-        if (!empresa_id)
+        if (!empresa_id && req.usuario.rol !== 'super_admin')
             return res.status(400).json({ mensaje: 'empresa_id es requerido' });
 
         const { fecha_inicio, fecha_fin, departamento_id } = req.query;
 
-        const where = { empresa_id };
+        const where = empresa_id ? { empresa_id } : {};
         if (departamento_id) where.departamento_id = departamento_id;
         if (fecha_inicio && fecha_fin) {
             where.fecha = { [Op.between]: [fecha_inicio, fecha_fin] };
@@ -139,12 +139,14 @@ const semaforoDepartamentos = async (req, res) => {
                     attributes: ['estado_emocional']
                 });
 
+                const positivos = registros.filter(r => !ESTADOS_NEGATIVOS.includes(r.estado_emocional)).length;
+
                 if (registros.length < MIN_RESPUESTAS_ESTADISTICAS) {
-                    return { departamento: depto, semaforo: 'sin_datos', total: registros.length };
+                    return { departamento: depto.nombre, semaforo: 'sin_datos', total: registros.length, positivos };
                 }
 
                 const semaforo = calcularSemaforoDepto(registros);
-                return { departamento: depto, semaforo, total: registros.length };
+                return { departamento: depto.nombre, semaforo, total: registros.length, positivos };
             })
         );
 

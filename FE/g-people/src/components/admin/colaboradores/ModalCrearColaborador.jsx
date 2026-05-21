@@ -114,7 +114,6 @@ function ModalCrearColaborador({ onCerrar, onCreado }) {
                             onChange={e => setForm(f => ({ ...f, rol: e.target.value }))}
                             style={{ ...inputStyle, background: '#fff' }}>
                             <option value="colaborador">Colaborador</option>
-                            <option value="admin_empresa">Administrador</option>
                         </select>
                     </div>
 
